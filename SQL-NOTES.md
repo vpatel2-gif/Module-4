@@ -115,3 +115,10 @@ Error near line 1: CHECK constraint failed: category IN ('Breakfast', 'Main', 'D
 ```
 The rule that stopped the category ‘Snack’ is line 13: “category TEXT    NOT NULL CHECK (category IN ('Breakfast', 'Main', 'Dessert')),” because ‘Snack’ is not an allowed category, which keeps categories consistent so filters and counts remain accurate.
 
+## Part 2: Create table
+
+I renamed it to 'Recipe' because recipeStore.js uses that name in its SQL. And I also dropped autoincrement becuase plain integer primay key gives every recipe a unique id.
+
+## Why the added recipe survived after restrat
+
+The recipe is saved in the dev.db file through SQL INSERT , so it exists independently of the running server process but in module 1 it lived only in memory a javascript which delete when the program stops.

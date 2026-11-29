@@ -7,7 +7,7 @@ DROP TABLE IF EXISTS Recipe;
 -- (id, name, category, and minutes); see the Module 4 guide.
 
 CREATE TABLE Recipe (
-  id       INTEGER PRIMARY KEY AUTOINCREMENT,
+  id       INTEGER PRIMARY KEY,
   name     TEXT    NOT NULL,
   category TEXT    NOT NULL CHECK (category IN ('Breakfast', 'Main', 'Dessert')),
   minutes  INTEGER NOT NULL CHECK (minutes > 0)
